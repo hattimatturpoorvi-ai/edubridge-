@@ -1,76 +1,58 @@
 
-class Shape {
-    void draw() {
-        System.out.println("Drawing a shape");
-    }
-
-    void erase() {
-        System.out.println("Erasing a shape");
-    }
+interface Resizable {
+    void resizeWidth(int width);
+    void resizeHeight(int height);
 }
 
-class Circle extends Shape {
-    @Override
-    void draw() {
-        System.out.println("Drawing a Circle");
+class Rectangle implements Resizable {
+    int width;
+    int height;
+
+    Rectangle(int width, int height) {
+        this.width = width;
+        this.height = height;
     }
 
-    @Override
-    void erase() {
-        System.out.println("Erasing a Circle");
-    }
-}
-
-class Triangle extends Shape {
-    @Override
-    void draw() {
-        System.out.println("Drawing a Triangle");
+    public void resizeWidth(int width) {
+        this.width = width;
     }
 
-    @Override
-    void erase() {
-        System.out.println("Erasing a Triangle");
-    }
-}
-
-class Square extends Shape {
-    @Override
-    void draw() {
-        System.out.println("Drawing a Square");
+    public void resizeHeight(int height) {
+        this.height = height;
     }
 
-    @Override
-    void erase() {
-        System.out.println("Erasing a Square");
+    void display() {
+        System.out.println("Width: " + width);
+        System.out.println("Height: " + height);
     }
 }
 
 public class Main {
     public static void main(String[] args) {
 
-        Shape[] shapes = {
-            new Circle(),
-            new Triangle(),
-            new Square()
-        };
+        Rectangle rect = new Rectangle(10, 5);
 
-        for (Shape s : shapes) {
-            s.draw();
-            s.erase();
-            System.out.println();
-        }
+        System.out.println("Original Rectangle:");
+        rect.display();
+
+        rect.resizeWidth(20);
+        rect.resizeHeight(15);
+
+        System.out.println("\nResized Rectangle:");
+        rect.display();
     }
 }
 
 
-//
 Output:
-Drawing a Circle
-Erasing a Circle
 
-Drawing a Triangle
-Erasing a Triangle
+//
+Original Rectangle:
+Width: 10
+Height: 5
 
-Drawing a Square
-Erasing a Square
+Resized Rectangle:
+Width: 20
+Height: 15
+
   //
